@@ -1,6 +1,20 @@
 """
 SQLAlchemy ORM model definitions.
 
-Model classes will be added here as the application grows. Each model
-should subclass ``app.db.base.Base`` so tables are created on startup.
+Import all models here so they register with ``Base.metadata`` before
+``create_all()`` runs at application startup.
 """
+
+from app.models.execution_history import ExecutionHistory
+from app.models.job_portal import JobPortal
+from app.models.resume import Resume
+from app.models.scheduler import Scheduler
+from app.models.user import User
+
+__all__ = [
+    "User",
+    "Resume",
+    "JobPortal",
+    "Scheduler",
+    "ExecutionHistory",
+]

@@ -23,6 +23,15 @@ class Settings(BaseSettings):
     # SQLAlchemy connection string; default uses a local SQLite file.
     DATABASE_URL: str = "sqlite:///./careerpilot.db"
 
+    # Secret used to sign JWT access tokens; override in production.
+    JWT_SECRET_KEY: str = "dev-only-change-me-use-at-least-32-chars"
+
+    # Signing algorithm for access tokens.
+    JWT_ALGORITHM: str = "HS256"
+
+    # Default lifetime for issued access tokens, in minutes.
+    JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
+
 
 # Singleton settings object imported throughout the application.
 settings = Settings()

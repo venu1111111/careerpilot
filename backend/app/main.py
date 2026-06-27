@@ -13,6 +13,7 @@ from app.api.router import router as api_router
 from app.core.config import settings
 from app.db.base import Base
 from app.db.session import engine
+import app.models  # noqa: F401 — register ORM models with metadata
 
 
 @asynccontextmanager
@@ -20,8 +21,7 @@ async def lifespan(_: FastAPI):
     """
     Application lifespan handler.
 
-    On startup, creates all SQLAlchemy tables that inherit from ``Base``.
-    No tables exist yet; this hook is ready for future models.
+    On startup, creates all SQLAlchemy tables registered on ``Base.metadata``.
     """
     Base.metadata.create_all(bind=engine)
     yield
